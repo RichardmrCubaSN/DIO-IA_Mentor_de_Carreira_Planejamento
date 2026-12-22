@@ -1,0 +1,144 @@
+{
+  "versao": "1.0.0",
+  "trilhas": [
+    {
+      "id": "backend",
+      "nome": "Desenvolvimento Backend",
+      "resumo": "Criação de regras de negócio, APIs, bancos de dados e integrações no servidor.",
+      "afinidades_principais": [
+        "logica_e_algoritmos",
+        "negocios_e_processos"
+      ],
+      "habilidades_base": [
+        "Lógica de programação",
+        "Git e GitHub",
+        "SQL e modelagem relacional",
+        "Construção de APIs REST",
+        "Tratamento de erros e testes básicos"
+      ],
+      "stacks_comuns_entrada": [
+        "C# / .NET",
+        "PHP",
+        "Node.js",
+        "Python",
+        "Java"
+      ],
+      "projeto_portfolio_mvp": "API REST com CRUD completo, autenticação básica e documentação no README."
+    },
+    {
+      "id": "frontend",
+      "nome": "Desenvolvimento Frontend",
+      "resumo": "Construção de interfaces web, experiência do usuário e consumo de APIs.",
+      "afinidades_principais": [
+        "design_e_interface",
+        "logica_e_algoritmos"
+      ],
+      "habilidades_base": [
+        "HTML semântico e acessibilidade",
+        "CSS responsivo (Flexbox e Grid)",
+        "JavaScript e manipulação de DOM",
+        "Consumo de APIs REST (fetch/JSON)",
+        "Git e GitHub"
+      ],
+      "stacks_comuns_entrada": [
+        "HTML/CSS/JS",
+        "Bootstrap",
+        "React",
+        "Vue"
+      ],
+      "projeto_portfolio_mvp": "Painel responsivo consumindo uma API pública com filtros e validação de formulários."
+    },
+    {
+      "id": "dados",
+      "nome": "Análise / Engenharia de Dados",
+      "resumo": "Coleta, limpeza, análise e visualização de dados para apoiar decisões.",
+      "afinidades_principais": [
+        "dados_e_estatistica",
+        "negocios_e_processos"
+      ],
+      "habilidades_base": [
+        "SQL para análise",
+        "Planilhas avançadas (Excel/Sheets)",
+        "Estatística descritiva básica",
+        "Visualização de dados (dashboards)",
+        "Python básico (Pandas)"
+      ],
+      "stacks_comuns_entrada": [
+        "SQL",
+        "Python",
+        "Power BI",
+        "Excel"
+      ],
+      "projeto_portfolio_mvp": "Dashboard interativo respondendo a 5 perguntas de negócio a partir de um CSV real."
+    },
+    {
+      "id": "qa",
+      "nome": "Qualidade de Software (QA)",
+      "resumo": "Garantia de qualidade por meio de testes manuais, automatizados e prevenção de bugs.",
+      "afinidades_principais": [
+        "negocios_e_processos",
+        "logica_e_algoritmos"
+      ],
+      "habilidades_base": [
+        "Fundamentos de testes e critérios de aceite",
+        "Escrita de casos de teste e relato de bugs",
+        "Testes de API (Postman/Insomnia)",
+        "SQL básico para validação",
+        "Introdução a automação de testes"
+      ],
+      "stacks_comuns_entrada": [
+        "Postman",
+        "Cypress",
+        "Playwright",
+        "Selenium"
+      ],
+      "projeto_portfolio_mvp": "Plano de testes documentado + coleção de testes de API e 3 fluxos automatizados."
+    },
+    {
+      "id": "devops",
+      "nome": "Infraestrutura / DevOps",
+      "resumo": "Automação de deploy, monitoramento, redes e confiabilidade de sistemas.",
+      "afinidades_principais": [
+        "infraestrutura_e_redes",
+        "logica_e_algoritmos"
+      ],
+      "habilidades_base": [
+        "Fundamentos de Linux e linha de comando",
+        "Redes básicas (HTTP, DNS, portas)",
+        "Git e GitHub Actions (CI/CD)",
+        "Containers (Docker)",
+        "Noções de nuvem"
+      ],
+      "stacks_comuns_entrada": [
+        "Linux",
+        "Docker",
+        "GitHub Actions",
+        "AWS/Azure"
+      ],
+      "projeto_portfolio_mvp": "Aplicação simples conteinerizada com Docker e pipeline básico de deploy automático."
+    },
+    {
+      "id": "produto",
+      "nome": "Produto / Gestão de Projetos em TI",
+      "resumo": "Ponte entre negócio, usuários e time técnico para priorizar entregas.",
+      "afinidades_principais": [
+        "negocios_e_processos",
+        "design_e_interface"
+      ],
+      "habilidades_base": [
+        "Levantamento de requisitos e histórias de usuário",
+        "Priorização de backlog e métricas de produto",
+        "Comunicação com times técnicos e stakeholders",
+        "Fundamentos de métodos ágeis (Scrum/Kanban)",
+        "Prototipação de baixa fidelidade"
+      ],
+      "stacks_comuns_entrada": [
+        "Jira/Trello",
+        "Figma",
+        "Notion",
+        "SQL básico"
+      ],
+      "projeto_portfolio_mvp": "Documento de descoberta de produto com roadmap, backlog priorizado e protótipo de telas."
+    }
+  ]
+}

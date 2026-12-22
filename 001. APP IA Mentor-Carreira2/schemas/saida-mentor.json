@@ -1,0 +1,42 @@
+{
+  "resumo_perfil": "Perfil analítico com boa aderência a regras de negócio e preferência por aprendizado prático.",
+  "trilhas_recomendadas": [
+    {
+      "trilha": "Desenvolvimento Backend",
+      "aderencia_percentual": 85,
+      "justificativa": "Combina forte interesse em lógica e processos de negócio com menor foco em interface visual.",
+      "ponto_atencao": "Exige conforto gradual com bancos de dados, APIs e depuração.",
+      "lacunas_prioritarias": [
+        "Estruturas de dados básicas",
+        "SQL e modelagem relacional",
+        "Construção de APIs REST"
+      ]
+    },
+    {
+      "trilha": "Análise de Dados",
+      "aderencia_percentual": 74,
+      "justificativa": "Aproveita o conhecimento prévio em Excel e o perfil voltado a negócios.",
+      "ponto_atencao": "Pode exigir reforço em estatística descritiva ao longo da evolução.",
+      "lacunas_prioritarias": [
+        "SQL para análise",
+        "Visualização de dados",
+        "Python básico (Pandas)"
+      ]
+    }
+  ],
+  "plano_30_60_90": {
+    "dias_30": [
+      "Consolidar lógica e Git/GitHub",
+      "Criar consultas SQL básicas"
+    ],
+    "dias_60": [
+      "Construir uma API simples com CRUD completo",
+      "Documentar o projeto no README"
+    ],
+    "dias_90": [
+      "Adicionar testes básicos e tratamento de erros",
+      "Iniciar simulações de entrevista técnica para a trilha"
+    ]
+  },
+  "proximo_passo_sugerido": "Escolher entre Backend e Análise de Dados e iniciar o primeiro desafio prático."
+}

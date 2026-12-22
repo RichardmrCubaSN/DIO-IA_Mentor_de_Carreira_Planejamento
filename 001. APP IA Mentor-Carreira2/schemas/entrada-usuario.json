@@ -1,0 +1,23 @@
+{
+  "perfil": {
+    "nivel_atual": "iniciante | transicao | estudante",
+    "horas_semanais": 10,
+    "objetivo_prazo_meses": 6
+  },
+  "afinidades": {
+    "logica_e_algoritmos": 4,
+    "design_e_interface": 2,
+    "dados_e_estatistica": 3,
+    "negocios_e_processos": 4,
+    "infraestrutura_e_redes": 1
+  },
+  "habilidades_atuais": [
+    "Lógica de programação básica",
+    "HTML/CSS introdutório",
+    "Excel intermediário"
+  ],
+  "restricoes": [
+    "Prefere aprender com projetos práticos",
+    "Pouca afinidade com matemática avançada"
+  ]
+}
