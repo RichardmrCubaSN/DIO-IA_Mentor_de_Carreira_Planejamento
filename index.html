@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IA Mentor de Carreira</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #0b1220;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --border: #334155;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px 16px 48px;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    header h1 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .badge {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .field label strong {
+      color: var(--accent);
+    }
+
+    select, input[type="number"], textarea {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    select:focus, input[type="number"]:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    button {
+      background: var(--accent);
+      color: #082f49;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    button:hover { background: var(--accent-hover); }
+
+    button.secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    button.secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .empty-state {
+      color: var(--muted);
+      font-size: 0.95rem;
+      padding: 28px 16px;
+      text-align: center;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+    }
+
+    .track-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .track-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .track-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .score-pill {
+      background: rgba(34, 197, 94, 0.15);
+      color: var(--ok);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .muted { color: var(--muted); font-size: 0.9rem; }
+
+    .tradeoff {
+      margin-top: 8px;
+      font-size: 0.86rem;
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.08);
+      border-left: 3px solid var(--warn);
+      padding: 6px 10px;
+      border-radius: 4px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .tag {
+      background: rgba(148, 163, 184, 0.12);
+      color: #cbd5e1;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 0.78rem;
+    }
+
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .plan-grid { grid-template-columns: 1fr; }
+    }
+
+    .plan-col {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .plan-col h3 {
+      font-size: 0.88rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .plan-col ul {
+      padding-left: 16px;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+    }
+
+    .plan-col li { margin-bottom: 6px; }
+
+    .next-step {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      font-size: 0.9rem;
+    }
+
+    pre {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 0.78rem;
+      overflow-x: auto;
+      margin-top: 12px;
+      color: #a5f3fc;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>IA Mentor de Carreira</h1>
+        <p>Descubra trilhas em tecnologia, lacunas de conhecimento e um plano prático de 30/60/90 dias.</p>
+      </div>
+      <span class="badge">MVP Local • v1.0</span>
+    </header>
+
+    <div class="grid">
+      <!-- Formulário de Diagnóstico -->
+      <section class="card">
+        <h2>1. Diagnóstico de Perfil</h2>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="nivel">Nível atual</label>
+            <select id="nivel">
+              <option value="iniciante">Iniciante</option>
+              <option value="transicao">Em transição de carreira</option>
+              <option value="estudante">Estudante de TI</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="horas">Horas por semana</label>
+            <input type="number" id="horas" min="2" max="40" value="10" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="prazo">Objetivo de prazo (meses)</label>
+          <input type="number" id="prazo" min="3" max="24" value="6" />
+        </div>
+
+        <h2 style="margin-top:18px;">2. Afinidades (1 a 5)</h2>
+
+        <div class="field">
+          <label for="logica">Lógica e algoritmos <strong id="val-logica">4</strong></label>
+          <input type="range" id="logica" min="1" max="5" value="4" />
+        </div>
+        <div class="field">
+          <label for="design">Design e interface visual <strong id="val-design">2</strong></label>
+          <input type="range" id="design" min="1" max="5" value="2" />
+        </div>
+        <div class="field">
+          <label for="dados">Dados e estatística <strong id="val-dados">3</strong></label>
+          <input type="range" id="dados" min="1" max="5" value="3" />
+        </div>
+        <div class="field">
+          <label for="negocios">Negócios e processos <strong id="val-negocios">4</strong></label>
+          <input type="range" id="negocios" min="1" max="5" value="4" />
+        </div>
+        <div class="field">
+          <label for="infra">Infraestrutura e redes <strong id="val-infra">1</strong></label>
+          <input type="range" id="infra" min="1" max="5" value="1" />
+        </div>
+
+        <div class="field">
+          <label for="habilidades">Habilidades atuais (separadas por vírgula)</label>
+          <textarea id="habilidades" rows="2">Lógica de programação básica, HTML/CSS introdutório, Excel intermediário</textarea>
+        </div>
+
+        <div class="field">
+          <label for="restricoes">Restrições ou preferências (separadas por vírgula)</label>
+          <textarea id="restricoes" rows="2">Prefere aprender com projetos práticos, Pouca afinidade com matemática avançada</textarea>
+        </div>
+
+        <div class="actions">
+          <button id="btnGerar">Gerar Recomendação</button>
+          <button id="btnReset" class="secondary" type="button">Restaurar Exemplo</button>
+        </div>
+      </section>
+
+      <!-- Resultado -->
+      <section class="card">
+        <h2>Resultado da Mentoria</h2>
+        <div id="resultado">
+          <div class="empty-state">
+            Ajuste seu perfil ao lado e clique em <strong>Gerar Recomendação</strong> para ver as trilhas recomendadas, lacunas e o plano 30/60/90 dias.
+          </div>
+        </div>
+
+        <div class="actions" id="exportActions" style="display:none; margin-top:16px;">
+          <button id="btnVerJson" class="secondary" type="button">Ver JSON</button>
+          <button id="btnBaixarJson" class="secondary" type="button">Baixar JSON</button>
+        </div>
+        <pre id="jsonPreview"></pre>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const CATALOGO = [
+      {
+        id: "backend",
+        nome: "Desenvolvimento Backend",
+        resumo: "Criação de regras de negócio, APIs, bancos de dados e integrações no servidor.",
+        afinidades: ["logica", "negocios"],
+        keywords: ["lógica", "sql", "php", "c#", ".net", "node", "python", "java", "api", "banco"],
+        habilidades_base: [
+          "Lógica de programação",
+          "Git e GitHub",
+          "SQL e modelagem relacional",
+          "Construção de APIs REST",
+          "Tratamento de erros e testes básicos"
+        ],
+        ponto_atencao: "Exige conforto gradual com bancos de dados, APIs e depuração.",
+        projeto: "API REST com CRUD completo, autenticação básica e documentação no README."
+      },
+      {
+        id: "frontend",
+        nome: "Desenvolvimento Frontend",
+        resumo: "Construção de interfaces web, experiência do usuário e consumo de APIs.",
+        afinidades: ["design", "logica"],
+        keywords: ["html", "css", "javascript", "js", "bootstrap", "react", "vue", "design", "ui", "ux"],
+        habilidades_base: [
+          "HTML semântico e acessibilidade",
+          "CSS responsivo (Flexbox e Grid)",
+          "JavaScript e manipulação de DOM",
+          "Consumo de APIs REST (fetch/JSON)",
+          "Git e GitHub"
+        ],
+        ponto_atencao: "Requer atenção a detalhes visuais, responsividade e diferentes navegadores.",
+        projeto: "Painel responsivo consumindo uma API pública com filtros e validação de formulários."
+      },
+      {
+        id: "dados",
+        nome: "Análise / Engenharia de Dados",
+        resumo: "Coleta, limpeza, análise e visualização de dados para apoiar decisões.",
+        afinidades: ["dados", "negocios"],
+        keywords: ["excel", "sheets", "sql", "python", "power bi", "dados", "estatística", "csv"],
+        habilidades_base: [
+          "SQL para análise",
+          "Planilhas avançadas (Excel/Sheets)",
+          "Estatística descritiva básica",
+          "Visualização de dados (dashboards)",
+          "Python básico (Pandas)"
+        ],
+        ponto_atencao: "Pode exigir reforço em estatística descritiva ao longo da evolução.",
+        projeto: "Dashboard interativo respondendo a 5 perguntas de negócio a partir de um CSV real."
+      },
+      {
+        id: "qa",
+        nome: "Qualidade de Software (QA)",
+        resumo: "Garantia de qualidade por meio de testes manuais, automatizados e prevenção de bugs.",
+        afinidades: ["negocios", "logica"],
+        keywords: ["teste", "qa", "postman", "cypress", "bug", "sql", "processo"],
+        habilidades_base: [
+          "Fundamentos de testes e critérios de aceite",
+          "Escrita de casos de teste e relato de bugs",
+          "Testes de API (Postman/Insomnia)",
+          "SQL básico para validação",
+          "Introdução a automação de testes"
+        ],
+        ponto_atencao: "Exige rigor na documentação e visão crítica para encontrar falhas antes do usuário.",
+        projeto: "Plano de testes documentado + coleção de testes de API e 3 fluxos automatizados."
+      },
+      {
+        id: "devops",
+        nome: "Infraestrutura / DevOps",
+        resumo: "Automação de deploy, monitoramento, redes e confiabilidade de sistemas.",
+        afinidades: ["infra", "logica"],
+        keywords: ["linux", "docker", "rede", "aws", "azure", "ci/cd", "git", "servidor"],
+        habilidades_base: [
+          "Fundamentos de Linux e linha de comando",
+          "Redes básicas (HTTP, DNS, portas)",
+          "Git e GitHub Actions (CI/CD)",
+          "Containers (Docker)",
+          "Noções de nuvem"
+        ],
+        ponto_atencao: "Curva inicial maior em terminal, redes e configuração de ambientes.",
+        projeto: "Aplicação simples conteinerizada com Docker e pipeline básico de deploy automático."
+      },
+      {
+        id: "produto",
+        nome: "Produto / Gestão de Projetos em TI",
+        resumo: "Ponte entre negócio, usuários e time técnico para priorizar entregas.",
+        afinidades: ["negocios", "design"],
+        keywords: ["gestão", "produto", "scrum", "kanban", "figma", "excel", "negócio", "requisitos"],
+        habilidades_base: [
+          "Levantamento de requisitos e histórias de usuário",
+          "Priorização de backlog e métricas de produto",
+          "Comunicação com times técnicos e stakeholders",
+          "Fundamentos de métodos ágeis (Scrum/Kanban)",
+          "Prototipação de baixa fidelidade"
+        ],
+        ponto_atencao: "Menos mão na massa em código; forte foco em comunicação e tomada de decisão.",
+        projeto: "Documento de descoberta de produto com roadmap, backlog priorizado e protótipo de telas."
+      }
+    ];
+
+    let ultimaSaida = null;
+
+    ["logica", "design", "dados", "negocios", "infra"].forEach(id => {
+      const el = document.getElementById(id);
+      const out = document.getElementById("val-" + id);
+      el.addEventListener("input", () => out.textContent = el.value);
+    });
+
+    function parseList(str) {
+      return str.split(",").map(s => s.trim()).filter(Boolean);
+    }
+
+    function calcularRecomendacao() {
+      const nivel = document.getElementById("nivel").value;
+      const horas = Math.max(2, Number(document.getElementById("horas").value) || 10);
+      const prazo = Math.max(3, Number(document.getElementById("prazo").value) || 6);
+
+      const afinidades = {
+        logica: Number(document.getElementById("logica").value),
+        design: Number(document.getElementById("design").value),
+        dados: Number(document.getElementById("dados").value),
+        negocios: Number(document.getElementById("negocios").value),
+        infra: Number(document.getElementById("infra").value)
+      };
+
+      const habilidades = parseList(document.getElementById("habilidades").value);
+      const habilidadesLower = habilidades.join(" ").toLowerCase();
+      const restricoes = parseList(document.getElementById("restricoes").value);
+
+      const ranqueadas = CATALOGO.map(trilha => {
+        const scoreAf = trilha.afinidades.reduce((acc, k) => acc + afinidades[k], 0); // max 10
+        const bonusHab = trilha.keywords.filter(kw => habilidadesLower.includes(kw)).length;
+        const percentual = Math.min(96, Math.round((scoreAf / 10) * 80 + Math.min(bonusHab, 4) * 4));
+
+        const lacunas = trilha.habilidades_base.filter(h => {
+          const hl = h.toLowerCase();
+          return !habilidades.some(u => hl.includes(u.toLowerCase()) || u.toLowerCase().includes(hl.split(" ")[0]));
+        }).slice(0, 3);
+
+        return {
+          trilha: trilha.nome,
+          aderencia_percentual: percentual,
+          justificativa: `Aderência forte às suas afinidades (${trilha.afinidades.join(" + ")}) e aproveitamento de ${bonusHab} sinal(is) das habilidades atuais.`,
+          ponto_atencao: trilha.ponto_atencao,
+          lacunas_prioritarias: lacunas.length ? lacunas : trilha.habilidades_base.slice(0, 3),
+          projeto: trilha.projeto
+        };
+      }).sort((a, b) => b.aderencia_percentual - a.aderencia_percentual);
+
+      const top2 = ranqueadas.slice(0, 2);
+      const principal = top2[0];
+
+      const saida = {
+        resumo_perfil: `Perfil (${nivel}) com ${horas}h/semana e meta de ${prazo} meses. Maior afinidade atual: ${principal.trilha}.`,
+        trilhas_recomendadas: top2.map(({ projeto, ...rest }) => rest),
+        plano_30_60_90: {
+          dias_30: [
+            `Consolidar fundamentos de ${principal.lacunas_prioritarias[0] || "base técnica"}`,
+            `Organizar estudos em ${horas}h/semana com metas semanais curtas`
+          ],
+          dias_60: [
+            `Avançar em ${principal.lacunas_prioritarias[1] || "prática guiada"}`,
+            `Iniciar projeto de portfólio: ${principal.projeto}`
+          ],
+          dias_90: [
+            "Finalizar, testar e documentar o projeto no GitHub",
+            "Iniciar simulações de entrevista técnica para a trilha (ex.: IA Entrevistador)"
+          ]
+        },
+        proximo_passo_sugerido: `Escolher entre ${top2[0].trilha} e ${top2[1].trilha} e iniciar o primeiro desafio prático ainda esta semana.`
+      };
+
+      ultimaSaida = {
+        entrada: {
+          perfil: { nivel_atual: nivel, horas_semanais: horas, objetivo_prazo_meses: prazo },
+          afinidades: {
+            logica_e_algoritmos: afinidades.logica,
+            design_e_interface: afinidades.design,
+            dados_e_estatistica: afinidades.dados,
+            negocios_e_processos: afinidades.negocios,
+            infraestrutura_e_redes: afinidades.infra
+          },
+          habilidades_atuais: habilidades,
+          restricoes
+        },
+        saida
+      };
+
+      renderizar(saida);
+    }
+
+    function renderizar(saida) {
+      const container = document.getElementById("resultado");
+      const trilhasHtml = saida.trilhas_recomendadas.map(t => `
+        <div class="track-card">
+          <div class="track-header">
+            <span class="track-title">${t.trilha}</span>
+            <span class="score-pill">${t.aderencia_percentual}% aderência</span>
+          </div>
+          <p class="muted">${t.justificativa}</p>
+          <div class="tradeoff"><strong>Ponto de atenção:</strong> ${t.ponto_atencao}</div>
+          <div class="tags">
+            ${t.lacunas_prioritarias.map(l => `<span class="tag">Lacuna: ${l}</span>`).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      container.innerHTML = `
+        <p class="muted" style="margin-bottom:14px;">${saida.resumo_perfil}</p>
+        ${trilhasHtml}
+        <h3 style="font-size:1rem; margin: 14px 0 6px;">Plano 30 / 60 / 90 dias</h3>
+        <div class="plan-grid">
+          <div class="plan-col">
+            <h3>30 dias</h3>
+            <ul>${saida.plano_30_60_90.dias_30.map(i => `<li>${i}</li>`).join("")}</ul>
+          </div>
+          <div class="plan-col">
+            <h3>60 dias</h3>
+            <ul>${saida.plano_30_60_90.dias_60.map(i => `<li>${i}</li>`).join("")}</ul>
+          </div>
+          <div class="plan-col">
+            <h3>90 dias</h3>
+            <ul>${saida.plano_30_60_90.dias_90.map(i => `<li>${i}</li>`).join("")}</ul>
+          </div>
+        </div>
+        <div class="next-step"><strong>Próximo passo:</strong> ${saida.proximo_passo_sugerido}</div>
+      `;
+
+      document.getElementById("exportActions").style.display = "flex";
+      const preview = document.getElementById("jsonPreview");
+      preview.textContent = JSON.stringify(ultimaSaida, null, 2);
+    }
+
+    document.getElementById("btnGerar").addEventListener("click", calcularRecomendacao);
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      document.getElementById("nivel").value = "iniciante";
+      document.getElementById("horas").value = 10;
+      document.getElementById("prazo").value = 6;
+      const defaults = { logica: 4, design: 2, dados: 3, negocios: 4, infra: 1 };
+      Object.entries(defaults).forEach(([k, v]) => {
+        document.getElementById(k).value = v;
+        document.getElementById("val-" + k).textContent = v;
+      });
+      document.getElementById("habilidades").value = "Lógica de programação básica, HTML/CSS introdutório, Excel intermediário";
+      document.getElementById("restricoes").value = "Prefere aprender com projetos práticos, Pouca afinidade com matemática avançada";
+      calcularRecomendacao();
+    });
+
+    document.getElementById("btnVerJson").addEventListener("click", () => {
+      const preview = document.getElementById("jsonPreview");
+      preview.style.display = preview.style.display === "block" ? "none" : "block";
+    });
+
+    document.getElementById("btnBaixarJson").addEventListener("click", () => {
+      if (!ultimaSaida) return;
+      const blob = new Blob([JSON.stringify(ultimaSaida, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "sessao-mentor-carreira.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+  </script>
+</body>
+</html>
